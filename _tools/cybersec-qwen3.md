@@ -66,7 +66,7 @@ SFT (Supervised Fine-Tuning)
 
 <h2 id="next-steps">Next Steps</h2>
 
-Project is **on hold** while completing university. When resumed, the pivot direction is:
+Project is **on hold**. When resumed, the pivot direction is:
 
 - **Reframe as a blue team / SOC tool** — instance scanner for IDS/SIEM integration rather than offensive exploitation
 - **Rebalance training data** — shift from theoretical Q&A to practical multi-turn command sequences

@@ -5,55 +5,36 @@ permalink: /about/
 ---
 
 <style>
-  /* ━━ Intro — photo on LEFT (larger), bio flowing right ━━ */
+  /* ━━ Intro — text only ━━ */
   .about-intro {
-    display: grid;
-    grid-template-columns: 280px 1fr;
-    gap: 2.5rem;
-    align-items: start;
     margin: 1.5rem 0 3.5rem 0;
   }
-  .about-intro-text { min-width: 0; max-width: 600px; }
-  .about-photo {
-    width: 280px;
-    height: 340px;
-    border-radius: 4px;
-    background-image: url("{{ '/assets/images/matthew-burns.jpg' | relative_url }}");
-    background-size: 100% auto;
-    background-position: center 22%;
-    background-repeat: no-repeat;
-    border: 1px solid #e5e7eb;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-    display: block;
-    filter: grayscale(0.04);
-    transition: filter 200ms ease;
-  }
-  .about-photo:hover { filter: grayscale(0); }
+  .about-intro-text { min-width: 0; max-width: 680px; }
   .about-intro .lead {
     font-size: 1.15rem;
-    color: #0f172a;
+    color: #1a1712;
     line-height: 1.6;
     margin-bottom: 1.25rem;
     font-weight: 500;
   }
   .about-intro p {
-    color: #1f2937;
+    color: #2a261f;
     line-height: 1.75;
     font-size: 1rem;
     margin-bottom: 1rem;
   }
   .about-intro p a {
-    color: #0f172a;
+    color: #1a1712;
     text-decoration: none;
-    border-bottom: 1px solid #cbd5e1;
+    border-bottom: 1px solid #d3cab8;
     transition: border-color 200ms ease;
     padding-bottom: 1px;
   }
   .about-intro p a:hover {
-    border-bottom-color: #0f172a;
+    border-bottom-color: #1a1712;
   }
   .about-intro p strong {
-    color: #0f172a;
+    color: #1a1712;
     font-weight: 600;
   }
   .about-intro .accent-line { display: none; }
@@ -71,7 +52,7 @@ permalink: /about/
     left: 0; right: 0;
     top: 7px;
     height: 2px;
-    background: linear-gradient(90deg, #16a34a 0%, #16a34a 75%, #2563eb 88%, #e5e7eb 100%);
+    background: linear-gradient(90deg, #2f6b45 0%, #2f6b45 75%, #c2410c 88%, #dcd4c3 100%);
     border-radius: 2px;
   }
   .timeline-node {
@@ -92,51 +73,51 @@ permalink: /about/
     width: 14px; height: 14px;
     border-radius: 50%;
     z-index: 2;
-    background: #ffffff;
-    border: 2px solid #e5e7eb;
+    background: #fbf9f4;
+    border: 2px solid #dcd4c3;
     transition: all 300ms ease;
   }
   .timeline-node.earned::before {
-    background: #16a34a;
-    border-color: #16a34a;
-    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.15);
+    background: #2f6b45;
+    border-color: #2f6b45;
+    box-shadow: 0 0 0 4px rgba(47, 107, 69, 0.15);
   }
   .timeline-node:hover.earned::before {
-    box-shadow: 0 0 0 6px rgba(22, 163, 74, 0.2);
+    box-shadow: 0 0 0 6px rgba(47, 107, 69, 0.2);
     transform: translateX(-50%) scale(1.2);
   }
   .timeline-node.active::before {
-    background: #ffffff;
-    border: 2.5px solid #2563eb;
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+    background: #fbf9f4;
+    border: 2.5px solid #c2410c;
+    box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.15);
     animation: pulse-node 2.5s ease-in-out infinite;
   }
   @keyframes pulse-node {
-    0%, 100% { box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
-    50%      { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.22); }
+    0%, 100% { box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.12); }
+    50%      { box-shadow: 0 0 0 6px rgba(194, 65, 12, 0.22); }
   }
   .timeline-node.pending::before {
-    background: #ffffff;
-    border: 2px solid #d1d5db;
+    background: #fbf9f4;
+    border: 2px solid #cfc6b3;
   }
   .node-title {
     font-size: 0.88rem;
     font-weight: 600;
-    color: #0f172a;
+    color: #1a1712;
     margin-bottom: 0.15rem;
   }
   .node-org {
     font-size: 0.72rem;
-    color: #6b7280;
+    color: #6f6857;
     margin-bottom: 0.25rem;
   }
   .node-date {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.7rem;
-    color: #9ca3af;
+    color: #9a927f;
   }
-  .timeline-node.earned .node-date { color: #16a34a; font-weight: 600; }
-  .timeline-node.active .node-date { color: #2563eb; font-weight: 600; }
+  .timeline-node.earned .node-date { color: #2f6b45; font-weight: 600; }
+  .timeline-node.active .node-date { color: #c2410c; font-weight: 600; }
 
   /* ━━ Bento grid ━━ */
   .bento-grid {
@@ -147,38 +128,37 @@ permalink: /about/
     margin-bottom: 3.5rem;
   }
   .bento-card {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
+    background: #fbf9f4;
+    border: 1px solid #dcd4c3;
     border-radius: 10px;
     padding: 1.5rem;
     position: relative;
     overflow: hidden;
     transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 1px 2px rgba(26, 23, 18, 0.04);
   }
   .bento-card:hover {
-    border-color: #cbd5e1;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    border-color: #d3cab8;
+    box-shadow: 0 4px 12px rgba(26, 23, 18, 0.06);
     transform: translateY(-1px);
   }
   .bento-card:nth-child(1) { grid-row: 1 / 3; }
-  .bento-card:nth-child(4) { grid-column: 2 / 4; }
   .bento-card h3 {
     font-size: 1.02rem;
-    color: #0f172a;
+    color: #1a1712;
     margin: 0 0 0.5rem 0;
     font-weight: 600;
   }
   .bento-card .card-num {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.7rem;
-    color: #9ca3af;
+    color: #9a927f;
     margin-bottom: 0.75rem;
     display: block;
   }
   .bento-card p {
     font-size: 0.9rem;
-    color: #4b5563;
+    color: #4f493e;
     margin: 0;
     line-height: 1.65;
   }
@@ -193,9 +173,9 @@ permalink: /about/
   .bento-card .sub-tags li {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.7rem;
-    color: #2563eb;
-    background: #eff6ff;
-    border: 1px solid #dbeafe;
+    color: #c2410c;
+    background: #fbeee6;
+    border: 1px solid #f3d5c4;
     padding: 0.18em 0.55em;
     border-radius: 4px;
   }
@@ -217,37 +197,37 @@ permalink: /about/
     gap: 0.85rem;
     padding: 1rem 1.1rem;
     border-radius: 8px;
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
+    background: #fbf9f4;
+    border: 1px solid #dcd4c3;
     text-decoration: none;
     color: inherit;
     transition: all 200ms ease;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 1px 2px rgba(26, 23, 18, 0.04);
   }
   .contact-link:hover {
-    background: #fafafa;
-    border-color: #cbd5e1;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    background: #f7f4ee;
+    border-color: #d3cab8;
+    box-shadow: 0 4px 12px rgba(26, 23, 18, 0.06);
     color: inherit;
     transform: translateY(-1px);
   }
   .contact-link .c-icon {
     width: 38px; height: 38px;
     border-radius: 8px;
-    background: #eff6ff;
-    border: 1px solid #dbeafe;
+    background: #fbeee6;
+    border: 1px solid #f3d5c4;
     display: flex;
     align-items: center;
     justify-content: center;
     font-family: 'JetBrains Mono', monospace;
     font-weight: 700;
     font-size: 0.78rem;
-    color: #2563eb;
+    color: #c2410c;
     flex-shrink: 0;
   }
   .contact-link .c-label {
     font-size: 0.65rem;
-    color: #6b7280;
+    color: #6f6857;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     font-family: 'JetBrains Mono', monospace;
@@ -255,32 +235,23 @@ permalink: /about/
   }
   .contact-link .c-value {
     font-size: 0.85rem;
-    color: #0f172a;
+    color: #1a1712;
     word-break: break-all;
     font-weight: 500;
   }
 
   /* ━━ Responsive ━━ */
   @media (max-width: 768px) {
-    .about-intro {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-    .about-photo {
-      width: 170px;
-      height: 210px;
-    }
     .bento-grid {
       grid-template-columns: 1fr;
       grid-template-rows: auto;
     }
     .bento-card:nth-child(1) { grid-row: auto; }
-    .bento-card:nth-child(4) { grid-column: auto; }
     .timeline { flex-direction: column; gap: 0.5rem; padding: 0; }
     .timeline::before {
       width: 2px; height: 100%;
       top: 0; left: 7px; right: auto;
-      background: linear-gradient(180deg, #4ade80 0%, #4ade80 38%, #60a5fa 50%, #1e293b 62%, #1e293b 100%);
+      background: linear-gradient(180deg, #4f9a6b 0%, #4f9a6b 38%, #d9733f 50%, #2a261f 62%, #2a261f 100%);
     }
     .timeline-node {
       text-align: left;
@@ -299,20 +270,20 @@ permalink: /about/
   }
 </style>
 
-<!-- Intro — photo on left, bio on right -->
+<!-- Intro -->
 <div class="about-intro">
-  <div class="about-photo" role="img" aria-label="Matthew Burns"></div>
   <div class="about-intro-text">
-    <p class="lead">Master of Cybersecurity at The University of Sydney, finishing late 2026.</p>
-    <p>My capstone is on AI red-teaming — comparing four fine-tuning approaches (SFT, DPO, GRPO) on autonomous LLM pentesters across 32 paired HackTheBox runs. Built a 12-dimension rubric, ran the stats pipeline, mapped agent behaviour to OWASP Agentic Top 10, NIST AI 600-1, MITRE ATLAS, and the Singapore Agentic AI Framework. The whole thing is open-source as <a href="https://github.com/mburns00/beyond-ctfs">Beyond CTFs</a>.</p>
-    <p>Came up through a few support / IT jobs before committing to cybersecurity full-time. Now looking for AI security, AI red team, or ML security work in Australia.</p>
+    <p class="lead">Cybersecurity graduate looking for a SOC analyst role in Australia. Completed a Master of Cybersecurity (Cloud Security) at The University of Sydney in December 2026.</p>
+    <p>Right now I'm working through Microsoft's SC-200T00 (Security Operations Analyst) course and getting hands-on with LetsDefend SOC alerts and HackTheBox.</p>
+    <p>My capstone was on AI red-teaming — comparing four fine-tuning approaches (Baseline, SFT, DPO, GRPO) on autonomous LLM pentesters across 32 paired HackTheBox runs. Built a 12-dimension rubric, ran the stats pipeline, mapped agent behaviour to OWASP Agentic Top 10, NIST AI 600-1, MITRE ATLAS, and the Singapore Agentic AI Framework. The whole thing is open-source as <a href="https://github.com/mburns00/beyond-ctfs">Beyond CTFs</a>.</p>
+    <p>Came up through a few support / IT jobs before committing to cybersecurity full-time. Now looking for SOC analyst or security operations roles in Australia.</p>
   </div>
 </div>
 
 <!-- Credentials -->
 <div class="reveal">
   <p class="section-label">Background</p>
-  <p style="color: #94a3b8; line-height: 1.8; margin-bottom: 2rem;">Came up through a few desk jobs before committing to cybersecurity full-time. The goal is to contribute to Australia's cybersecurity space in a meaningful way — always looking for opportunities where I can keep learning and actually make an impact.</p>
+  <p style="color: #9a927f; line-height: 1.8; margin-bottom: 2rem;">Came up through a few desk jobs before committing to cybersecurity full-time. The goal is to contribute to Australia's cybersecurity space in a meaningful way — always looking for opportunities where I can keep learning and actually make an impact.</p>
   <div class="timeline reveal-stagger">
     <div class="timeline-node earned">
       <div class="node-title">B.I.T</div>
@@ -327,11 +298,11 @@ permalink: /about/
     <div class="timeline-node earned">
       <div class="node-title">Master of Cybersecurity</div>
       <div class="node-org">University of Sydney</div>
-      <div class="node-date">2026</div>
+      <div class="node-date">Dec 2026</div>
     </div>
     <div class="timeline-node active">
-      <div class="node-title">AWS SAA-C03</div>
-      <div class="node-org">Amazon Web Services</div>
+      <div class="node-title">SC-200T00</div>
+      <div class="node-org">Microsoft</div>
       <div class="node-date">In Progress</div>
     </div>
   </div>
@@ -343,6 +314,18 @@ permalink: /about/
   <div class="bento-grid reveal-stagger">
     <div class="bento-card" data-tilt>
       <span class="card-num">01</span>
+      <h3>Security Operations</h3>
+      <p>Working through Microsoft's SC-200T00 course (Defender XDR, Microsoft Sentinel, KQL) and getting hands-on with LetsDefend SOC alerts: triage, investigation and a written verdict for each.</p>
+      <ul class="sub-tags">
+        <li>SC-200 (in progress)</li>
+        <li>Microsoft Sentinel</li>
+        <li>Defender XDR</li>
+        <li>KQL</li>
+        <li>LetsDefend</li>
+      </ul>
+    </div>
+    <div class="bento-card" data-tilt>
+      <span class="card-num">02</span>
       <h3>AI Red Teaming</h3>
       <p>Building rubrics and eval harnesses to test how autonomous LLM agents actually behave when given offensive tasks and adversarial prompts.</p>
       <ul class="sub-tags">
@@ -352,7 +335,7 @@ permalink: /about/
       </ul>
     </div>
     <div class="bento-card" data-tilt>
-      <span class="card-num">02</span>
+      <span class="card-num">03</span>
       <h3>LLM Fine-Tuning</h3>
       <p>Experimenting with SFT, DPO, and GRPO on Qwen-family models — comparing what each does to capability vs. safety on offensive-security tasks.</p>
       <ul class="sub-tags">
@@ -364,12 +347,12 @@ permalink: /about/
       </ul>
     </div>
     <div class="bento-card" data-tilt>
-      <span class="card-num">03</span>
+      <span class="card-num">04</span>
       <h3>AI Safety &amp; Governance</h3>
       <p>Mapping observed agent failure modes against the governance frameworks (OWASP Agentic Top 10, NIST AI RMF, Singapore Agentic AI). Mostly so the rubric output actually means something to a risk team.</p>
     </div>
     <div class="bento-card" data-tilt>
-      <span class="card-num">04</span>
+      <span class="card-num">05</span>
       <h3>Offensive Security</h3>
       <p>Pentest methodology (PTES, MITRE ATT&amp;CK), HackTheBox machines, OWASP Top 10. The fundamentals you need to actually evaluate whether an LLM agent is good at offensive work.</p>
       <ul class="sub-tags">

@@ -2,7 +2,6 @@ program: "Master of Cybersecurity"
 university: "University of Sydney"
 faculty: "Faculty of Engineering"
 specialisation: "Cloud Security"
-gpa: "5.50"
 
 units:
   - code: OINF5301

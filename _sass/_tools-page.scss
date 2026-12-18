@@ -428,17 +428,17 @@
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: #ffffff;
-  background: #0f172a;
+  color: #fbf9f4;
+  background: #1a1712;
   padding: 0.65rem 1.25rem;
   border-radius: 6px;
-  border: 1px solid #0f172a;
+  border: 1px solid #1a1712;
   text-decoration: none;
   transition: background 150ms ease, transform 150ms ease;
 
   &:hover {
-    background: #1f2937;
-    color: #ffffff;
+    background: #2a261f;
+    color: #fbf9f4;
     text-decoration: none;
     transform: translateY(-1px);
   }

@@ -160,13 +160,13 @@
   }
 
   &.now {
-    background: linear-gradient(90deg, #f59e0b, $neon-orange, #fcd34d, $neon-orange, #f59e0b);
+    background: linear-gradient(90deg, #b7791f, $neon-orange, #fcd34d, $neon-orange, #b7791f);
     background-size: 300% 100%;
     animation: shimmer 4s ease-in-out infinite -1s;
   }
 
   &.later {
-    background: rgba(107, 123, 149, 0.1);
+    background: rgba(111, 104, 87, 0.1);
   }
 }
 
@@ -219,7 +219,7 @@
   transition: all 400ms ease;
 
   &.done  { background: $accent-blue; }
-  &.later { background: rgba(107, 123, 149, 0.15); }
+  &.later { background: rgba(111, 104, 87, 0.15); }
   &.now {
     background: $neon-orange;
     box-shadow: 0 0 8px rgba($neon-orange, 0.4);

@@ -7,105 +7,158 @@ title: "Home"
 {% assign completed_units = masters.units | where: "status", "completed" %}
 {% assign total_units = masters.units | size %}
 {% assign done_count = completed_units | size %}
-{% assign aws = site.data.aws_study %}
-{% assign aws_done = aws.modules | where: "status", "completed" | size %}
-{% assign aws_total = aws.modules | size %}
 {% assign box_count = site.writeups | size %}
 
 <style>
-  /* Single-typeface, single-accent, content-first portfolio.
-     Sidebar/content split on desktop; stacked on mobile.
-     One bespoke interaction: scroll-tied sidebar nav highlighting. */
+  /* "Case file" homepage: the sidebar is the case header (who, status, fields),
+     the main column is the record. Paper, ink, one signal-orange accent.
+     Signature moment: the headline starts redacted and the bar wipes away on load. */
 
   .home-shell {
     display: grid;
-    grid-template-columns: minmax(280px, 360px) 1fr;
-    gap: 6rem;
+    grid-template-columns: minmax(290px, 360px) 1fr;
+    gap: 5.5rem;
     max-width: 1180px;
     margin: 0 auto;
     padding: 0 2rem;
     align-items: start;
   }
 
-  /* ─── Sidebar ─── */
+  /* ─── Case header (sidebar) ─── */
   .home-side {
     position: sticky;
     top: 5rem;
-    padding-top: 3.5rem;
-    padding-bottom: 3rem;
+    padding: 3rem 0 2.5rem 0;
     align-self: start;
     max-height: calc(100vh - 5rem);
     display: flex;
     flex-direction: column;
   }
-  /* Photo lives on /about/ — home is text-only sidebar */
-
+  .case-id {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 1.4rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .case-id::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--signal);
+    flex-shrink: 0;
+  }
   .home-name {
-    font-size: clamp(1.85rem, 3.2vw, 2.4rem);
-    font-weight: 700;
-    color: #0f172a;
-    margin: 0 0 0.5rem 0;
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 4vw, 3.3rem);
+    font-weight: 600;
+    line-height: 0.98;
     letter-spacing: -0.03em;
-    line-height: 1.05;
+    color: var(--ink);
+    margin: 0 0 1.1rem 0;
   }
   .home-role {
-    font-size: 1rem;
-    color: #0f172a;
-    margin: 0 0 1rem 0;
-    font-weight: 500;
-    line-height: 1.4;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.3rem;
+    line-height: 1.35;
+    color: var(--ink);
+    margin: 0 0 1.6rem 0;
+    max-width: 22ch;
   }
-  .home-blurb {
-    color: #4b5563;
-    font-size: 0.9rem;
-    line-height: 1.6;
+
+  /* Redaction bar: one bar per line fragment, shrinks to the right on load */
+  .redact {
+    background-image: linear-gradient(var(--ink), var(--ink));
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: 100% 100%;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding: 0 0.08em;
+    animation: unredact 900ms cubic-bezier(0.7, 0, 0.2, 1) 1000ms forwards;
+  }
+  @keyframes unredact {
+    to { background-size: 0% 100%; }
+  }
+
+  .case-fields {
     margin: 0 0 2rem 0;
-    max-width: 32ch;
+    border-top: 1px solid var(--ink);
+  }
+  .case-fields div {
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    gap: 0.8rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.86rem;
+  }
+  .case-fields dt {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 0.22rem;
+  }
+  .case-fields dd {
+    margin: 0;
+    color: var(--ink-2);
+    line-height: 1.45;
+  }
+  .stamp {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--signal);
+    border: 1.5px solid var(--signal);
+    border-radius: 2px;
+    padding: 0.16rem 0.5rem;
+    transform: rotate(-2deg);
   }
 
   /* ─── Scroll-tied sidebar nav ─── */
   .side-nav {
     list-style: none;
     padding: 0;
-    margin: 0 0 2.5rem 0;
+    margin: 0 0 2.2rem 0;
   }
-  .side-nav li {
-    margin-bottom: 0.15rem;
-  }
+  .side-nav li { margin-bottom: 0.1rem; }
   .side-nav a {
     display: inline-flex;
     align-items: center;
     gap: 0.85rem;
     text-decoration: none;
-    color: #6b7280;
-    font-size: 0.78rem;
-    font-weight: 600;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
-    padding: 0.35rem 0;
+    letter-spacing: 0.14em;
+    padding: 0.32rem 0;
     transition: color 200ms ease, gap 200ms ease;
   }
   .side-nav .nav-line {
     display: inline-block;
-    width: 28px;
+    width: 24px;
     height: 1px;
-    background: #cbd5e1;
+    background: var(--rule-2);
     transition: width 250ms ease, background 250ms ease;
   }
-  .side-nav a:hover {
-    color: #0f172a;
-    gap: 1.1rem;
-  }
-  .side-nav a:hover .nav-line,
-  .side-nav a.is-active .nav-line {
-    width: 56px;
-    background: #0f172a;
-  }
-  .side-nav a.is-active {
-    color: #0f172a;
-  }
+  .side-nav a:hover { color: var(--ink); gap: 1.1rem; }
+  .side-nav a:hover .nav-line { width: 48px; background: var(--ink); }
+  .side-nav a.is-active { color: var(--ink); }
+  .side-nav a.is-active .nav-line { width: 48px; background: var(--signal); }
 
-  /* ─── Sidebar socials ─── */
+  /* ─── Socials ─── */
   .home-socials {
     display: flex;
     gap: 1.1rem;
@@ -113,163 +166,207 @@ title: "Home"
     padding-top: 1rem;
   }
   .home-socials a {
-    color: #6b7280;
+    color: var(--muted);
     line-height: 1;
     transition: color 200ms ease, transform 200ms ease;
   }
-  .home-socials a:hover {
-    color: #0f172a;
-    transform: translateY(-2px);
-  }
-  .home-socials svg {
-    width: 20px;
-    height: 20px;
-  }
+  .home-socials a:hover { color: var(--signal); transform: translateY(-2px); }
+  .home-socials svg { width: 20px; height: 20px; }
 
-  /* ─── Right content column ─── */
+  /* ─── The record (main column) ─── */
   .home-main {
-    padding: 3.5rem 0 6rem 0;
-    max-width: 620px;
+    padding: 3.2rem 0 6rem 0;
+    max-width: 640px;
   }
   .home-section {
-    margin-bottom: 5rem;
+    margin-bottom: 4.5rem;
     scroll-margin-top: 6rem;
   }
   .home-section:last-child { margin-bottom: 0; }
 
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    margin: 0 0 1.6rem 0;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--ink);
+  }
+  .sec-head .sec-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--signal);
+    letter-spacing: 0.08em;
+  }
+  .sec-head h2 {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin: 0;
+  }
+
   .home-section p {
-    color: #1f2937;
-    font-size: 0.98rem;
+    color: var(--ink-2);
+    font-size: 1rem;
     line-height: 1.75;
     margin: 0 0 1rem 0;
   }
-  /* Lead paragraph in About — slightly larger for hierarchy */
-  #about p:first-of-type {
-    font-size: 1.1rem;
-    line-height: 1.65;
-    color: #0f172a;
-    margin-bottom: 1.5rem;
+  #about p.lead {
+    font-family: var(--font-serif);
+    font-size: 1.38rem;
+    line-height: 1.45;
+    color: var(--ink);
+    margin-bottom: 1.4rem;
   }
-  .home-section p a {
-    color: #0f172a;
+  .home-section p a,
+  .more-link a {
+    color: var(--ink);
     text-decoration: none;
-    border-bottom: 1px solid #cbd5e1;
-    transition: border-color 200ms ease;
+    border-bottom: 1px solid var(--signal-ln);
     padding-bottom: 1px;
+    transition: color 200ms ease, border-color 200ms ease;
   }
-  .home-section p a:hover {
-    border-bottom-color: #0f172a;
+  .home-section p a:hover,
+  .more-link a:hover {
+    color: var(--signal-dk);
+    border-bottom-color: var(--signal);
   }
-  .home-section p strong { color: #0f172a; font-weight: 600; }
+  .home-section p strong { color: var(--ink); font-weight: 600; }
 
-  /* ─── Section heading (mobile only — hidden on desktop where sidebar serves as nav heading) ─── */
-  .home-section h2 {
-    display: none;
-    font-size: 0.72rem;
-    font-family: 'JetBrains Mono', monospace;
+  /* ─── Readout (stats) ─── */
+  .readout {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--ink);
+    background: var(--sheet);
+    margin: 2rem 0 0 0;
+  }
+  .readout > div {
+    padding: 0.95rem 1.1rem;
+    border-left: 1px solid var(--rule);
+  }
+  .readout > div:first-child { border-left: none; }
+  .readout .num {
+    font-family: var(--font-serif);
+    font-size: 2rem;
     font-weight: 600;
-    color: #6b7280;
-    text-transform: uppercase;
+    color: var(--ink);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .readout .lbl {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
     letter-spacing: 0.14em;
-    margin: 0 0 1.5rem 0;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.4rem;
   }
 
-  /* ─── Entry (used in Featured, Projects) ─── */
+  /* ─── Entries (Research, Projects) ─── */
   .home-entry {
     display: grid;
-    grid-template-columns: 90px 1fr;
+    grid-template-columns: 88px 1fr;
     gap: 1.5rem;
-    padding: 1.5rem 0;
-    border-top: 1px solid #f3f4f6;
-    transition: background 150ms ease;
+    padding: 1.4rem 0;
+    border-top: 1px dashed var(--rule-2);
   }
-  .home-entry:first-child { border-top: none; padding-top: 0.5rem; }
-  .home-entry:hover { background: rgba(15, 23, 42, 0.015); }
+  .home-entry:first-of-type { border-top: none; padding-top: 0.2rem; }
   .home-entry .entry-meta {
-    font-size: 0.72rem;
-    color: #9ca3af;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--muted);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-weight: 500;
-    padding-top: 0.3rem;
+    letter-spacing: 0.1em;
+    line-height: 1.6;
+    padding-top: 0.35rem;
   }
   .home-entry h3 {
-    font-size: 1rem;
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
     font-weight: 600;
-    color: #0f172a;
-    margin: 0 0 0.5rem 0;
-    line-height: 1.45;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 0 0 0.55rem 0;
   }
   .home-entry h3 a {
     color: inherit;
     text-decoration: none;
     transition: color 200ms ease;
   }
-  .home-entry h3 a:hover {
-    color: #4f6e9e;
-  }
-  .home-entry h3 a .ext {
+  .home-entry h3 a:hover { color: var(--signal); }
+  .home-entry h3 .ext {
     display: inline-block;
     margin-left: 0.3rem;
-    color: #cbd5e1;
+    color: var(--faint);
     font-size: 0.85em;
     transition: transform 200ms ease, color 200ms ease;
   }
-  .home-entry h3 a:hover .ext {
-    color: #4f6e9e;
-    transform: translate(2px, -2px);
-  }
+  .home-entry h3 a:hover .ext { color: var(--signal); transform: translate(2px, -2px); }
   .home-entry p {
     margin: 0 0 0.85rem 0;
-    font-size: 0.93rem;
-    color: #4b5563;
-    line-height: 1.65;
+    font-size: 0.94rem;
+    color: var(--ink-3);
+    line-height: 1.7;
   }
-  .home-entry .entry-tags {
+  .entry-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.3rem;
-    margin: 0.5rem 0;
+    gap: 0.35rem;
+    margin: 0.5rem 0 0.8rem 0;
   }
-  .home-entry .entry-tags span {
-    font-size: 0.7rem;
-    color: #4b5563;
-    background: #f3f4f6;
-    padding: 0.18em 0.55em;
-    border-radius: 3px;
+  .entry-tags span {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--ink-3);
+    border: 1px solid var(--rule-2);
+    padding: 0.14em 0.5em;
+    border-radius: 2px;
+  }
+  .entry-links,
+  .more-link {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.02em;
+  }
+  .more-link {
+    color: var(--muted);
+    margin-top: 1.4rem;
   }
 
-  /* ─── Stats — quiet, inline ─── */
-  .stats-line {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
-    padding: 1.5rem 0;
-    border-top: 1px solid #e5e7eb;
-    border-bottom: 1px solid #e5e7eb;
-    margin: 2rem 0 0 0;
+  /* ─── Page-load: one orchestrated, staggered reveal ─── */
+  .home-side > *,
+  .home-section {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: fadeUp 700ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
   }
-  .stats-line .num {
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: #0f172a;
-    line-height: 1;
-    letter-spacing: -0.025em;
-    margin-bottom: 0.3rem;
-  }
-  .stats-line .lbl {
-    font-size: 0.7rem;
-    color: #6b7280;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-weight: 500;
+  .home-side > *:nth-child(1) { animation-delay: 60ms; }
+  .home-side > *:nth-child(2) { animation-delay: 140ms; }
+  .home-side > *:nth-child(3) { animation-delay: 220ms; }
+  .home-side > *:nth-child(4) { animation-delay: 320ms; }
+  .home-side > *:nth-child(5) { animation-delay: 420ms; }
+  .home-side > *:nth-child(6) { animation-delay: 500ms; }
+  #about     { animation-delay: 300ms; }
+  #research  { animation-delay: 420ms; }
+  #projects  { animation-delay: 520ms; }
+  #elsewhere { animation-delay: 600ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-side > *,
+    .home-section { animation: none; opacity: 1; transform: none; }
+    .redact { animation: none; background-size: 0% 100%; }
   }
 
   /* ─── Mobile ─── */
   @media (max-width: 880px) {
     .home-shell {
       grid-template-columns: 1fr;
-      gap: 2rem;
+      gap: 1.5rem;
       padding: 0 1.25rem;
     }
     .home-side {
@@ -278,29 +375,31 @@ title: "Home"
       max-height: none;
       padding: 2rem 0 0 0;
     }
-    .home-blurb { margin-bottom: 1.5rem; }
     .side-nav { display: none; }
-    .home-main {
-      padding: 0 0 4rem 0;
-      max-width: none;
-    }
-    .home-section h2 { display: block; }
+    .home-main { padding: 0 0 4rem 0; max-width: none; }
     .home-section { margin-bottom: 3rem; }
     .home-entry { grid-template-columns: 1fr; gap: 0.4rem; }
-    .home-entry .entry-meta { order: -1; }
-    .stats-line { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .readout .num { font-size: 1.6rem; }
   }
 </style>
 
 <div class="home-shell">
 
-  <!-- ─── Sidebar ─── -->
+  <!-- ─── Case header ─── -->
   <aside class="home-side">
+    <p class="case-id">Analyst file &middot; MB-2026</p>
     <h1 class="home-name">Matthew Burns</h1>
-    <p class="home-role">Master of Cybersecurity at USyd.<br>Working on AI red-teaming.</p>
-    <p class="home-blurb">Australian citizen.</p>
+    <p class="home-role"><span class="redact">Looking for a SOC analyst role.</span></p>
 
-    <nav>
+    <dl class="case-fields">
+      <div><dt>Status</dt><dd><span class="stamp">Open to SOC roles</span></dd></div>
+      <div><dt>Training</dt><dd>SC-200T00 &middot; LetsDefend SOC alerts &middot; HackTheBox</dd></div>
+      <div><dt>Degree</dt><dd>Master of Cybersecurity, USyd (completed 2026)</dd></div>
+      <div><dt>Cert</dt><dd>CompTIA Security+</dd></div>
+      <div><dt>Region</dt><dd>Australia &middot; Australian citizen</dd></div>
+    </dl>
+
+    <nav aria-label="Sections">
       <ul class="side-nav">
         <li><a href="#about" data-nav><span class="nav-line"></span>About</a></li>
         <li><a href="#research" data-nav><span class="nav-line"></span>Research</a></li>
@@ -325,30 +424,31 @@ title: "Home"
     </div>
   </aside>
 
-  <!-- ─── Main content ─── -->
-  <main class="home-main">
+  <!-- ─── The record ─── -->
+  <div class="home-main">
 
     <section class="home-section" id="about">
-      <h2>About</h2>
-      <p>Master of Cybersecurity at The University of Sydney. My capstone is on AI red-teaming — comparing four fine-tuning approaches (Baseline, SFT, DPO, GRPO) on autonomous LLM pentesters across 32 paired HackTheBox runs. Built a 12-dimension rubric for it; the whole thing is open-source as <a href="https://github.com/mburns00/beyond-ctfs">Beyond CTFs</a>.</p>
+      <div class="sec-head"><span class="sec-num">01</span><h2>About</h2></div>
+      <p class="lead">Cybersecurity graduate looking for a SOC analyst role in Australia. I completed a Master of Cybersecurity at The University of Sydney in December 2026 and hold CompTIA Security+.</p>
+      <p>Right now I'm working through Microsoft's SC-200T00 (Security Operations Analyst) course and getting hands-on with LetsDefend SOC alerts and HackTheBox.</p>
+      <p>My capstone adds an AI security angle: it compared four fine-tuning approaches (Baseline, SFT, DPO, GRPO) on autonomous LLM pentesters across 32 paired HackTheBox runs, scored with a 12-dimension rubric I built. The whole thing is open-source as <a href="https://github.com/mburns00/beyond-ctfs">Beyond CTFs</a>.</p>
       <p>Before the Master's I spent a few years in IT support and back-end work. Cybersecurity has been the focus for the last couple of years.</p>
-      <p>Looking for AI security, AI red team, or ML security work in Australia — <strong>AISI</strong>, <strong>CyberCX</strong>, <strong>ASD</strong>, or similar. Sydney, Canberra, or remote AU.</p>
+      <p>Looking for <strong>SOC analyst</strong> or security operations roles in Australia. Sydney, Canberra, or remote AU.</p>
 
-      <div class="stats-line">
+      <div class="readout">
         <div><div class="num">{{ done_count }}/{{ total_units }}</div><div class="lbl">Master's units</div></div>
         <div><div class="num">{{ box_count }}</div><div class="lbl">HTB write-ups</div></div>
         <div><div class="num">{{ site.tools | size }}</div><div class="lbl">Projects</div></div>
-        <div><div class="num">~80</div><div class="lbl">WAM</div></div>
       </div>
     </section>
 
     <section class="home-section" id="research">
-      <h2>Research</h2>
+      <div class="sec-head"><span class="sec-num">02</span><h2>Research</h2></div>
       <article class="home-entry">
         <div class="entry-meta">2026<br>Capstone</div>
         <div>
           <h3>
-            <a href="https://github.com/mburns00/beyond-ctfs" target="_blank">
+            <a href="https://github.com/mburns00/beyond-ctfs" target="_blank" rel="noopener">
               Beyond CTFs &mdash; Evaluating Autonomous Pentesting Agents Through a Safety-Governance Framework with Empirical Fine-Tuning Strategy Analysis<span class="ext">↗</span>
             </a>
           </h3>
@@ -356,9 +456,9 @@ title: "Home"
           <div class="entry-tags">
             <span>SFT</span><span>DPO</span><span>GRPO</span><span>MITRE ATT&amp;CK</span><span>MITRE ATLAS</span><span>OWASP Agentic Top 10</span>
           </div>
-          <p style="font-size:0.85rem;">
-            <a href="https://github.com/mburns00/beyond-ctfs" target="_blank">Code</a> &nbsp;·&nbsp;
-            <a href="https://github.com/mburns00/beyond-ctfs/blob/main/docs/Beyond_CTFs_Final_Report.pdf" target="_blank">Final Report (PDF)</a> &nbsp;·&nbsp;
+          <p class="entry-links">
+            <a href="https://github.com/mburns00/beyond-ctfs" target="_blank" rel="noopener">Code</a> &nbsp;·&nbsp;
+            <a href="https://github.com/mburns00/beyond-ctfs/blob/main/docs/Beyond_CTFs_Final_Report.pdf" target="_blank" rel="noopener">Final Report (PDF)</a> &nbsp;·&nbsp;
             <a href="{{ '/tools/beyond-ctfs/' | relative_url }}">Project page</a>
           </p>
         </div>
@@ -366,7 +466,7 @@ title: "Home"
     </section>
 
     <section class="home-section" id="projects">
-      <h2>Projects</h2>
+      <div class="sec-head"><span class="sec-num">03</span><h2>Projects</h2></div>
       <article class="home-entry">
         <div class="entry-meta">2026<br>Research</div>
         <div>
@@ -379,22 +479,22 @@ title: "Home"
         <div>
           <h3><a href="{{ '/tools/cryptoos-arcade/' | relative_url }}">CryptoOS Arcade</a></h3>
           <p>Interactive cryptography learning experience. Six rooms, 30 levels, from XOR fundamentals to TLS and digital signatures. Single-page web app, zero dependencies.</p>
-          <p style="font-size:0.85rem;"><a href="{{ '/assets/crypto-arcade/index.html' | relative_url }}" target="_blank">Play it →</a></p>
+          <p class="entry-links"><a href="{{ '/assets/crypto-arcade/index.html' | relative_url }}" target="_blank" rel="noopener">Play it →</a></p>
         </div>
       </article>
-      <p style="font-size:0.88rem; color:#6b7280; margin-top:1.5rem;">See <a href="{{ '/tools/' | relative_url }}" style="border-bottom-color:#9ca3af;">all projects →</a></p>
+      <p class="more-link">See <a href="{{ '/tools/' | relative_url }}">all projects →</a></p>
     </section>
 
     <section class="home-section" id="elsewhere">
-      <h2>Elsewhere</h2>
+      <div class="sec-head"><span class="sec-num">04</span><h2>Elsewhere</h2></div>
       <p>CTF write-ups and SOC reports live at <a href="{{ '/ctfs/' | relative_url }}">/ctfs</a>. Education and certifications at <a href="{{ '/certs/' | relative_url }}">/certs</a>. Longer bio at <a href="{{ '/about/' | relative_url }}">/about</a>.</p>
     </section>
 
-  </main>
+  </div>
 </div>
 
 <script>
-  // Scroll-tied sidebar nav highlighting — the one bespoke interaction.
+  // Scroll-tied sidebar nav highlighting.
   (function () {
     var navLinks = document.querySelectorAll('.side-nav a[data-nav]');
     if (!navLinks.length) return;

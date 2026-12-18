@@ -34,12 +34,12 @@
     grid-template-columns: 1fr 1fr;
     gap: 3rem;
     padding: 2rem 0;
-    border-top: 1px solid #e5e7eb;
-    border-bottom: 1px solid #e5e7eb;
+    border-top: 1px solid #dcd4c3;
+    border-bottom: 1px solid #dcd4c3;
   }
   .stats h4 {
     font-size: 0.72rem;
-    color: #6b7280;
+    color: #6f6857;
     text-transform: uppercase;
     letter-spacing: 0.12em;
     margin: 0 0 1.25rem 0;
@@ -48,21 +48,21 @@
   .stats-goal-num {
     font-size: 2.6rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #1a1712;
     line-height: 1;
     letter-spacing: -0.03em;
     margin-bottom: 0.5rem;
   }
   .stats-goal-num .of {
-    color: #9ca3af;
+    color: #9a927f;
     font-weight: 500;
   }
   .stats-goal-sub {
-    color: #6b7280;
+    color: #6f6857;
     font-size: 0.85rem;
     line-height: 1.5;
   }
-  .stats-goal-sub strong { color: #0f172a; font-weight: 600; }
+  .stats-goal-sub strong { color: #1a1712; font-weight: 600; }
 
   .stats-row {
     display: grid;
@@ -72,19 +72,19 @@
     margin-bottom: 0.5rem;
     font-size: 0.88rem;
   }
-  .stats-row .lbl { color: #1f2937; }
+  .stats-row .lbl { color: #2a261f; }
   .stats-row .bar {
     height: 4px;
-    background: #f3f4f6;
+    background: #ece7dc;
     border-radius: 0;
   }
   .stats-row .fill {
     height: 100%;
-    background: #4b5563;
+    background: #4f493e;
   }
   .stats-row .cnt {
     text-align: right;
-    color: #0f172a;
+    color: #1a1712;
     font-weight: 600;
     font-size: 0.85rem;
   }
@@ -110,7 +110,7 @@
     {% if medium > 0 %}<div class="stats-row"><span class="lbl">Medium</span><div class="bar"><div class="fill" style="width: {{ medium | times: 100 | divided_by: diff_max }}%"></div></div><span class="cnt">{{ medium }}</span></div>{% endif %}
     {% if hard > 0 %}<div class="stats-row"><span class="lbl">Hard</span><div class="bar"><div class="fill" style="width: {{ hard | times: 100 | divided_by: diff_max }}%"></div></div><span class="cnt">{{ hard }}</span></div>{% endif %}
     {% if insane > 0 %}<div class="stats-row"><span class="lbl">Insane</span><div class="bar"><div class="fill" style="width: {{ insane | times: 100 | divided_by: diff_max }}%"></div></div><span class="cnt">{{ insane }}</span></div>{% endif %}
-    {% if linux > 0 or windows > 0 %}<div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid #f3f4f6;"></div>{% endif %}
+    {% if linux > 0 or windows > 0 %}<div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid #ece7dc;"></div>{% endif %}
     {% if linux > 0 %}<div class="stats-row"><span class="lbl">Linux</span><div class="bar"><div class="fill" style="width: {{ linux | times: 100 | divided_by: os_max }}%"></div></div><span class="cnt">{{ linux }}</span></div>{% endif %}
     {% if windows > 0 %}<div class="stats-row"><span class="lbl">Windows</span><div class="bar"><div class="fill" style="width: {{ windows | times: 100 | divided_by: os_max }}%"></div></div><span class="cnt">{{ windows }}</span></div>{% endif %}
   </div>

@@ -13,7 +13,7 @@
   z-index: 100;
   backdrop-filter: blur(16px) saturate(1.4);
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(245, 242, 235, 0.85);
   transition: box-shadow 200ms ease, background 200ms ease;
 
   &::after {
@@ -28,8 +28,8 @@
 
   // Subtle elevation when scrolled
   &.scrolled {
-    background: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    background: rgba(245, 242, 235, 0.95);
+    box-shadow: 0 4px 16px rgba(26, 23, 18, 0.04);
   }
 }
 
@@ -137,10 +137,10 @@
   top: calc(100% + 6px);
   left: -0.75rem;
   min-width: 300px;
-  background: #ffffff;
+  background: #fbf9f4;
   border: 1px solid $border;
   border-radius: 6px;
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 12px 32px rgba(26, 23, 18, 0.12), 0 2px 6px rgba(26, 23, 18, 0.06);
   padding: 0.5rem 0;
   list-style: none;
   margin: 0;
