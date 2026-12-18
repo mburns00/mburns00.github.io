@@ -112,7 +112,7 @@ permalink: /about/
     margin-bottom: 0.25rem;
   }
   .node-date {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.7rem;
     color: #9a927f;
   }
@@ -120,10 +120,11 @@ permalink: /about/
   .timeline-node.active .node-date { color: #c2410c; font-weight: 600; }
 
   /* ━━ Bento grid ━━ */
+  /* Lead card (Security Operations) runs full width with its tags beside the text,
+     then the other four sit in a 2x2 grid: no card is taller than its content. */
   .bento-grid {
     display: grid;
-    grid-template-columns: 1.1fr 1fr 1fr;
-    grid-template-rows: auto auto;
+    grid-template-columns: 1fr 1fr;
     gap: 1rem;
     margin-bottom: 3.5rem;
   }
@@ -142,7 +143,21 @@ permalink: /about/
     box-shadow: 0 4px 12px rgba(26, 23, 18, 0.06);
     transform: translateY(-1px);
   }
-  .bento-card:nth-child(1) { grid-row: 1 / 3; }
+  .bento-card:nth-child(1) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    column-gap: 2.5rem;
+    align-items: center;
+    border-left: 3px solid #c2410c;
+  }
+  .bento-card:nth-child(1) > :not(.sub-tags) { grid-column: 1; }
+  .bento-card:nth-child(1) .sub-tags {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin: 0;
+    align-content: center;
+  }
   .bento-card h3 {
     font-size: 1.02rem;
     color: #1a1712;
@@ -150,7 +165,7 @@ permalink: /about/
     font-weight: 600;
   }
   .bento-card .card-num {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.7rem;
     color: #9a927f;
     margin-bottom: 0.75rem;
@@ -171,7 +186,7 @@ permalink: /about/
     gap: 0.35rem;
   }
   .bento-card .sub-tags li {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.7rem;
     color: #c2410c;
     background: #fbeee6;
@@ -219,7 +234,7 @@ permalink: /about/
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-weight: 700;
     font-size: 0.78rem;
     color: #c2410c;
@@ -230,7 +245,7 @@ permalink: /about/
     color: #6f6857;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     margin-bottom: 0.15rem;
   }
   .contact-link .c-value {
@@ -246,7 +261,8 @@ permalink: /about/
       grid-template-columns: 1fr;
       grid-template-rows: auto;
     }
-    .bento-card:nth-child(1) { grid-row: auto; }
+    .bento-card:nth-child(1) { display: block; }
+    .bento-card:nth-child(1) .sub-tags { margin: 1rem 0 0 0; }
     .timeline { flex-direction: column; gap: 0.5rem; padding: 0; }
     .timeline::before {
       width: 2px; height: 100%;
