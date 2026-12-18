@@ -7,7 +7,11 @@ title: "Home"
 {% assign completed_units = masters.units | where: "status", "completed" %}
 {% assign total_units = masters.units | size %}
 {% assign done_count = completed_units | size %}
-{% assign box_count = site.writeups | size %}
+{% comment %} Every write-up counts: CTF write-ups (HTB in _writeups, other CTFs in _ctfs) plus SOC reports (_soc). {% endcomment %}
+{% assign ctf_writeups = site.writeups | size %}
+{% assign other_ctfs = site.ctfs | size %}
+{% assign soc_reports = site.soc | size %}
+{% assign writeup_count = ctf_writeups | plus: other_ctfs | plus: soc_reports %}
 
 <style>
   /* "Case file" homepage: the sidebar is the case header (who, status, fields),
@@ -437,7 +441,7 @@ title: "Home"
 
       <div class="readout">
         <div><div class="num">{{ done_count }}/{{ total_units }}</div><div class="lbl">Master's units</div></div>
-        <div><div class="num">{{ box_count }}</div><div class="lbl">HTB write-ups</div></div>
+        <div><div class="num">{{ writeup_count }}</div><div class="lbl">CTF &amp; SOC write-ups</div></div>
         <div><div class="num">{{ site.tools | size }}</div><div class="lbl">Projects</div></div>
       </div>
     </section>
